@@ -1,0 +1,58 @@
+---
+import CTAButton from "../components/common/CTAButton.astro";
+import MenuItemCard from "../components/cards/MenuItemCard.astro";
+import MenuSection from "../sections/MenuSection.astro";
+import SectionHeader from "../components/common/SectionHeader.astro";
+import DemoSiteLayout from "../layouts/DemoSiteLayout.astro";
+import { meowTeaSite as site } from "../../sites/meowtea.config";
+---
+<DemoSiteLayout site={site} currentPath="/menu" pageTitle={site.pages.menu.title} pageDescription={site.pages.menu.description}>
+  <main class="demo-main">
+    <section class="content-section page-lead">
+      <div class="shell">
+        <SectionHeader {...site.menu.heading} />
+        <div class="drink-grid">
+          {site.menu.featuredDrinks.map((item) => (
+            <MenuItemCard item={item} />
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <MenuSection
+      heading={{
+        eyebrow: "Full Menu",
+        title: "Categories built for a modern bubble tea shop",
+        description:
+          "These sections show how the existing menu card system can support a richer beverage-first layout for a local cafe or boba shop.",
+      }}
+      categories={site.menu.categories.map((category) => ({
+        ...category,
+        description: category.description,
+      }))}
+    />
+
+    <section class="content-section">
+      <div class="shell about-preview-grid">
+        <div class="soft-panel">
+          <SectionHeader
+            eyebrow="Toppings"
+            title="Mix and match textures that increase average order value"
+            description="The topping bar is surfaced as a high-visibility upsell area without cluttering the menu."
+          />
+          <div class="tag-list">
+            {site.menu.toppings.map((topping) => <span>{topping}</span>)}
+          </div>
+        </div>
+        <div class="visit-card">
+          <p class="card-kicker">Next Step</p>
+          <h2>Turn this into a live client site quickly</h2>
+          <p>
+            The structure is already in place for product photography, delivery links, loyalty messaging, or seasonal drink launches.
+          </p>
+          <CTAButton href="/visit" label="Plan Your Visit" />
+        </div>
+      </div>
+    </section>
+  </main>
+</DemoSiteLayout>

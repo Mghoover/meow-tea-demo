@@ -1,0 +1,51 @@
+---
+import InfoGrid from "../components/common/InfoGrid.astro";
+import MenuItemCard from "../components/cards/MenuItemCard.astro";
+import SectionHeader from "../components/common/SectionHeader.astro";
+import DemoSiteLayout from "../layouts/DemoSiteLayout.astro";
+import { meowTeaSite as site } from "../../sites/meowtea.config";
+---
+<DemoSiteLayout site={site} currentPath="/about" pageTitle={site.pages.about.title} pageDescription={site.pages.about.description}>
+  <main class="demo-main">
+    <section class="content-section page-lead">
+      <div class="shell about-preview-grid">
+        <div class="soft-panel">
+          <SectionHeader {...site.about.heading} />
+          <div class="text-stack">
+            {site.about.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+          </div>
+        </div>
+        <aside class="signature-panel">
+          <article class="content-card">
+            <p class="card-kicker">Snapshot</p>
+            <InfoGrid items={site.about.metrics} columns={1} />
+          </article>
+          <article class="content-card">
+            <p class="card-kicker">Brand Direction</p>
+            <div class="tag-list">
+              <span>Playful</span>
+              <span>Modern</span>
+              <span>Cat-themed</span>
+              <span>Pastel</span>
+            </div>
+          </article>
+        </aside>
+      </div>
+    </section>
+
+    <section class="content-section">
+      <div class="shell">
+        <SectionHeader
+          eyebrow="Signature Lineup"
+          title="Featured drinks reinforce the brand story visually and commercially"
+          description="These cards use the existing drink card component with custom placeholder art tailored to the Meow Tea concept."
+        />
+        <div class="card-grid two-column">
+          {site.menu.featuredDrinks.slice(0, 4).map((item) => (
+            <MenuItemCard item={item} />
+          ))}
+        </div>
+      </div>
+    </section>
+  </main>
+</DemoSiteLayout>

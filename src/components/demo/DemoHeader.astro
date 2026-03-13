@@ -1,0 +1,25 @@
+---
+const { site, currentPath } = Astro.props;
+---
+<header class="site-header demo-header">
+  <div class="announcement-bar">
+    <div class="shell announcement-shell">
+      <p>Demo Preview</p>
+      <span>{site.announcement}</span>
+    </div>
+  </div>
+  <div class="shell header-shell demo-header-shell">
+    <a class="brand-mark demo-brand" href={site.previewPath} aria-label={`${site.name} home`}>
+      <img src={site.logo} alt={`${site.name} logo`} />
+      <div>
+        <strong>{site.name}</strong>
+        <span>{site.category}</span>
+      </div>
+    </a>
+    <nav class="site-nav demo-nav" aria-label={`${site.name} navigation`}>
+      {site.navigation.map((item) => (
+        <a href={item.href} aria-current={currentPath === item.href ? "page" : undefined}>{item.label}</a>
+      ))}
+    </nav>
+  </div>
+</header>

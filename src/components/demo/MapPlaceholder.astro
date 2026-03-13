@@ -1,0 +1,11 @@
+---
+const { title = "Map preview", address } = Astro.props;
+---
+<div class="map-placeholder" role="img" aria-label={title}>
+  <div class="map-placeholder-grid"></div>
+  <div class="map-pin">
+    <span class="map-pin-icon">M</span>
+    <strong>{title}</strong>
+    <p>{address}</p>
+  </div>
+</div>

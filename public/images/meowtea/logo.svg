@@ -1,0 +1,17 @@
+<svg width="240" height="240" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="240" height="240" rx="56" fill="#FFF6F1"/>
+  <circle cx="120" cy="120" r="88" fill="#F7E7CE"/>
+  <path d="M78 76L98 44L112 86" fill="#FFC0CB"/>
+  <path d="M162 76L142 44L128 86" fill="#A8E6CF"/>
+  <path d="M86 88C86 69.2223 101.222 54 120 54C138.778 54 154 69.2223 154 88V124C154 142.778 138.778 158 120 158C101.222 158 86 142.778 86 124V88Z" fill="#FFFDF9" stroke="#3D3D3D" stroke-width="6"/>
+  <circle cx="106" cy="105" r="6" fill="#3D3D3D"/>
+  <circle cx="134" cy="105" r="6" fill="#3D3D3D"/>
+  <path d="M120 114C114 114 109 118 109 124C109 130 114 134 120 134C126 134 131 130 131 124C131 118 126 114 120 114Z" fill="#FFC0CB"/>
+  <path d="M96 118H80" stroke="#3D3D3D" stroke-width="4" stroke-linecap="round"/>
+  <path d="M96 126H74" stroke="#3D3D3D" stroke-width="4" stroke-linecap="round"/>
+  <path d="M144 118H160" stroke="#3D3D3D" stroke-width="4" stroke-linecap="round"/>
+  <path d="M144 126H166" stroke="#3D3D3D" stroke-width="4" stroke-linecap="round"/>
+  <path d="M106 152H134V182C134 190.837 126.837 198 118 198V198C109.163 198 102 190.837 102 182V156C102 153.791 103.791 152 106 152Z" fill="#6C5CE7"/>
+  <path d="M120 150V132" stroke="#3D3D3D" stroke-width="6" stroke-linecap="round"/>
+  <text x="120" y="222" text-anchor="middle" fill="#3D3D3D" font-family="'Nunito', sans-serif" font-size="26" font-weight="800">Meow Tea</text>
+</svg>

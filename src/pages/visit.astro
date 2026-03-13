@@ -1,0 +1,63 @@
+---
+import CTAButton from "../components/common/CTAButton.astro";
+import InfoGrid from "../components/common/InfoGrid.astro";
+import SectionHeader from "../components/common/SectionHeader.astro";
+import MapPlaceholder from "../components/demo/MapPlaceholder.astro";
+import DemoSiteLayout from "../layouts/DemoSiteLayout.astro";
+import { meowTeaSite as site } from "../../sites/meowtea.config";
+---
+<DemoSiteLayout site={site} currentPath="/visit" pageTitle={site.pages.visit.title} pageDescription={site.pages.visit.description}>
+  <main class="demo-main">
+    <section class="content-section page-lead">
+      <div class="shell visit-grid">
+        <div class="visit-card">
+          <SectionHeader {...site.visit.heading} />
+          <div class="address-block">
+            <p><strong>{site.name}</strong></p>
+            <p>{site.location.fullAddress}</p>
+            <p><a href={`tel:${site.contact.phone}`}>{site.contact.phone}</a></p>
+            <p><a href={`mailto:${site.contact.email}`}>{site.contact.email}</a></p>
+          </div>
+          <div class="hero-actions">
+            <CTAButton href={site.visit.action.href} label={site.visit.action.label} />
+          </div>
+        </div>
+        <MapPlaceholder title="Embedded map placeholder" address={site.location.fullAddress} />
+      </div>
+    </section>
+
+    <section class="content-section">
+      <div class="shell">
+        <SectionHeader
+          eyebrow="Business Hours"
+          title="Clear operational info for coffee in the morning and boba later in the day"
+          description="This section keeps the most important visit details easy to scan from a phone."
+        />
+        <InfoGrid items={site.visit.hours} columns={2} />
+      </div>
+    </section>
+
+    <section class="content-section">
+      <div class="shell about-preview-grid">
+        <div class="soft-panel">
+          <SectionHeader
+            eyebrow="Visit Notes"
+            title="Small details that remove friction"
+            description="The visit page can answer the most common pre-visit questions without forcing a call."
+          />
+          <ul class="note-list">
+            {site.visit.notes.map((note) => <li>{note}</li>)}
+          </ul>
+        </div>
+        <div class="visit-card">
+          <p class="card-kicker">Address</p>
+          <h2>{site.location.streetAddress}</h2>
+          <p>{site.location.city}, {site.location.state} {site.location.postalCode}</p>
+          <p>
+            Positioned as a convenient stop for local coffee runs, after-school drinks, and evening sweet cravings.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+</DemoSiteLayout>

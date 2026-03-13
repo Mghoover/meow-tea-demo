@@ -1,0 +1,33 @@
+---
+const { site } = Astro.props;
+---
+<footer class="site-footer demo-footer">
+  <div class="shell footer-shell">
+    <div class="footer-brand">
+      <h2>{site.name}</h2>
+      <p>{site.tagline}</p>
+      <p class="footer-note">
+        Modern demo concept for a local Florence bubble tea shop, produced with the existing Ordinis Astro component system.
+      </p>
+    </div>
+    <div>
+      <h3>Visit</h3>
+      <p>{site.location.fullAddress}</p>
+      <p><a href={`tel:${site.contact.phone}`}>{site.contact.phone}</a></p>
+      <p><a href={`mailto:${site.contact.email}`}>{site.contact.email}</a></p>
+    </div>
+    <div>
+      <h3>Explore</h3>
+      {site.navigation.map((item) => (
+        <p><a href={item.href}>{item.label}</a></p>
+      ))}
+    </div>
+  </div>
+  <div class="shell footer-preview-note">
+    <p>
+      This preview demonstrates how
+      <a href="https://ordinistechnologies.com" target="_blank" rel="noreferrer"> Ordinis Digital Services</a>
+      can rapidly launch a polished local-business website.
+    </p>
+  </div>
+</footer>

@@ -1,0 +1,88 @@
+---
+import "../styles/global.css";
+import "../styles/demo-site.css";
+
+import DemoHeader from "../components/demo/DemoHeader.astro";
+import DemoFooter from "../components/demo/DemoFooter.astro";
+
+const { site, currentPath, pageTitle, pageDescription } = Astro.props;
+
+const resolvedTitle =
+  pageTitle && pageTitle !== site.name ? `${pageTitle} | ${site.name}` : site.seo.title;
+const resolvedDescription = pageDescription ?? site.seo.description;
+const canonicalUrl = new URL(currentPath ?? site.previewPath, "https://example.com").toString();
+const themeVars = [
+  `--bg:${site.theme.background}`,
+  `--surface:${site.theme.surface}`,
+  `--panel:${site.theme.panel}`,
+  `--panel-strong:${site.theme.panelStrong}`,
+  `--border:${site.theme.border}`,
+  `--border-soft:${site.theme.borderSoft}`,
+  `--muted:${site.theme.muted}`,
+  `--primary:${site.theme.primary}`,
+  `--accent:${site.theme.lavender}`,
+  `--text:${site.theme.charcoal}`,
+  `--header-bg:rgba(255, 255, 255, 0.82)`,
+  `--page-wash-a:${site.theme.pageWashA}`,
+  `--page-wash-b:${site.theme.pageWashB}`,
+  `--announcement-bg:${site.theme.announcementBg}`,
+  `--announcement-border:${site.theme.announcementBorder}`,
+  `--button-text:${site.theme.buttonText}`,
+  `--button-secondary-text:${site.theme.buttonSecondaryText}`,
+  `--button-shadow:${site.theme.buttonShadow}`,
+  `--shadow:0 24px 48px rgba(61, 61, 61, 0.08)`,
+  `--hero-card-bg:${site.theme.heroCardBg}`,
+  `--seasonal-wash-a:${site.theme.primary}`,
+  `--seasonal-wash-b:${site.theme.mint}`,
+  `--pill-bg:${site.theme.pillBg}`,
+  `--tag-bg:${site.theme.tagBg}`,
+  `--cta-point-bg:${site.theme.ctaPointBg}`,
+  `--heading-font:"Baloo 2", "Nunito", sans-serif`,
+  `--body-font:"Nunito", "Segoe UI", sans-serif`,
+].join(";");
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "CafeOrCoffeeShop",
+  name: site.name,
+  description: site.description,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: site.location.streetAddress,
+    addressLocality: site.location.city,
+    addressRegion: site.location.state,
+    postalCode: site.location.postalCode,
+  },
+  telephone: site.contact.phone,
+  email: site.contact.email,
+  servesCuisine: ["Bubble Tea", "Coffee", "Desserts"],
+  keywords: site.seo.keywords.join(", "),
+};
+---
+<!doctype html>
+<html lang="en" style={themeVars}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={resolvedDescription} />
+    <meta name="keywords" content={site.seo.keywords.join(", ")} />
+    <meta name="theme-color" content={site.theme.primary} />
+    <title>{resolvedTitle}</title>
+    <meta property="og:title" content={resolvedTitle} />
+    <meta property="og:description" content={resolvedDescription} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={site.logo} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  </head>
+  <body class="demo-site-body">
+    <DemoHeader site={site} currentPath={currentPath} />
+    <slot />
+    <DemoFooter site={site} />
+  </body>
+</html>

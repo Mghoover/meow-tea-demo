@@ -1,0 +1,140 @@
+---
+import CTAButton from "../components/common/CTAButton.astro";
+import InfoGrid from "../components/common/InfoGrid.astro";
+import MenuItemCard from "../components/cards/MenuItemCard.astro";
+import SectionHeader from "../components/common/SectionHeader.astro";
+import MapPlaceholder from "../components/demo/MapPlaceholder.astro";
+import DemoSiteLayout from "../layouts/DemoSiteLayout.astro";
+import { meowTeaSite as site } from "../../sites/meowtea.config";
+
+const featuredDrinks = site.menu.featuredDrinks;
+---
+<DemoSiteLayout site={site} currentPath="/" pageTitle={site.pages.home.title} pageDescription={site.pages.home.description}>
+  <main class="demo-main">
+    <section class="demo-hero">
+      <div class="shell demo-hero-shell">
+        <div class="demo-hero-copy">
+          <p class="section-eyebrow">{site.hero.eyebrow}</p>
+          <h1>{site.hero.title}</h1>
+          <p class="hero-description">{site.hero.description}</p>
+          <p class="demo-hero-note">{site.hero.supportText}</p>
+          <div class="hero-actions">
+            {site.hero.actions.map((action) => (
+              <CTAButton href={action.href} label={action.label} variant={action.variant} />
+            ))}
+          </div>
+          <div class="hero-stat-grid">
+            {site.hero.highlights.map((item) => (
+              <article class="hero-stat-card">
+                <strong>{item.value}</strong>
+                <span>{item.label}</span>
+              </article>
+            ))}
+          </div>
+        </div>
+        <div class="demo-hero-visual">
+          <article class="bubble-card is-large">
+            <div class="bubble-card-top">
+              <div>
+                <p class="section-eyebrow">House Favorite</p>
+                <h2>{site.menu.featuredDrinks[0].name}</h2>
+              </div>
+              <div class="bubble-card-icon">
+                <img src={site.menu.featuredDrinks[0].image} alt={site.menu.featuredDrinks[0].name} />
+              </div>
+            </div>
+            <p>{site.menu.featuredDrinks[0].description}</p>
+            <div class="tag-list">
+              {site.menu.featuredDrinks[0].tags?.map((tag) => <span>{tag}</span>)}
+            </div>
+          </article>
+          <div class="bubble-cluster">
+            {site.menu.featuredDrinks.slice(1, 5).map((drink) => (
+              <article class="bubble-card">
+                <div class="bubble-card-top">
+                  <div>
+                    <h3>{drink.name}</h3>
+                    <p class="bubble-card-price">{drink.price}</p>
+                  </div>
+                  <div class="bubble-card-icon">
+                    <img src={drink.image} alt={drink.name} loading="lazy" />
+                  </div>
+                </div>
+                <p>{drink.description}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section section-panel">
+      <div class="shell">
+        <SectionHeader {...site.home.featuredHeading} />
+        <div class="drink-grid">
+          {featuredDrinks.map((item) => (
+            <MenuItemCard item={item} />
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section">
+      <div class="shell about-preview-grid">
+        <div class="soft-panel">
+          <SectionHeader
+            eyebrow={site.home.aboutPreview.eyebrow}
+            title={site.home.aboutPreview.title}
+            description={site.home.aboutPreview.description}
+          />
+          <p>{site.home.aboutPreview.secondary}</p>
+          <InfoGrid items={site.home.aboutPreview.metrics} columns={3} />
+        </div>
+        <aside class="signature-panel">
+          <article class="content-card">
+            <p class="card-kicker">Toppings</p>
+            <h3>Customize every cup</h3>
+            <div class="tag-list">
+              {site.menu.toppings.map((topping) => <span>{topping}</span>)}
+            </div>
+          </article>
+          <article class="content-card">
+            <p class="card-kicker">Why This Demo Works</p>
+            <ul class="feature-points">
+              <li>Strong local SEO targeting around Florence bubble tea and milk tea searches.</li>
+              <li>Mobile-friendly menu structure with featured drinks surfaced early.</li>
+              <li>Distinctive branding direction that feels specific instead of generic.</li>
+            </ul>
+          </article>
+        </aside>
+      </div>
+    </section>
+
+    <section class="content-section">
+      <div class="shell visit-preview-grid">
+        <div class="visit-card">
+          <SectionHeader
+            eyebrow={site.home.visitPreview.eyebrow}
+            title={site.home.visitPreview.title}
+            description={site.home.visitPreview.description}
+          />
+          <div class="address-block">
+            <p><strong>{site.name}</strong></p>
+            <p>{site.location.fullAddress}</p>
+            <p><a href={`tel:${site.contact.phone}`}>{site.contact.phone}</a></p>
+          </div>
+          <div class="visit-rows">
+            {site.visit.hours.map((item) => (
+              <div class="visit-row">
+                <span>{item.label}</span>
+                <strong>{item.value}</strong>
+              </div>
+            ))}
+          </div>
+          <CTAButton href={site.home.visitPreview.action.href} label={site.home.visitPreview.action.label} variant={site.home.visitPreview.action.variant} />
+        </div>
+        <MapPlaceholder title="Embedded map placeholder" address={site.location.fullAddress} />
+      </div>
+    </section>
+  </main>
+</DemoSiteLayout>
