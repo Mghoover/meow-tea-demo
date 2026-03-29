@@ -1,4 +1,5 @@
 export const hub = {
-  siteId: "meow-tea-demo",
-  trackerUrl: "https://hub.app.ordinistechnologies.com/tracker.js",
+  siteId: "meowtea",
+  endpointUrl: "https://hub.app.ordinistechnologies.com/api/analytics/event",
+  trackerUrl: "https://hub.app.ordinistechnologies.com/tracking-snippet.js",
 };
